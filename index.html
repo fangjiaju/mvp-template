@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MVP 海报工作台</title>
+    <meta name="description" content="基于模板快速修改足球 MVP 海报" />
+    <link rel="stylesheet" href="styles.css?v=20260911-1415" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <div>
+            <p class="eyebrow">TEMPLATE STUDIO</p>
+            <h1>MVP 海报工作台</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="save-status"><span class="status-dot"></span><span id="saveStatus">已自动保存</span></span>
+          <button class="icon-button" id="undoButton" type="button" title="撤销最近一次修改" aria-label="撤销最近一次修改">↶</button>
+          <button class="icon-button" id="redoButton" type="button" title="重做最近一次修改" aria-label="重做最近一次修改">↷</button>
+          <button class="primary-button" id="downloadButton" type="button"><span aria-hidden="true">↓</span> 导出海报</button>
+        </div>
+      </header>
+
+      <nav class="studio-navigation" aria-label="MVP 海报类型与修改项">
+        <div class="mode-switch" role="tablist" aria-label="海报类型">
+          <button class="mode-button" id="voteModeButton" type="button" role="tab" aria-selected="false" data-mode="vote">
+            <span class="mode-number">01</span>
+            <span class="mode-copy"><strong>MVP 投票海报</strong><small>投票阶段的海报内容</small></span>
+            <span class="mode-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="mode-button active" id="resultModeButton" type="button" role="tab" aria-selected="true" data-mode="result">
+            <span class="mode-number">02</span>
+            <span class="mode-copy"><strong>MVP 结果海报</strong><small>公布结果后的海报内容</small></span>
+            <span class="mode-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="subnav-shell">
+          <div class="subnav-group" id="voteSubnav" data-subnav-mode="vote" role="tablist" aria-label="MVP 投票海报修改项" hidden>
+            <button class="subnav-button active" type="button" role="tab" aria-selected="true" data-mode="vote" data-view="slide">幻灯<span>横版海报</span></button>
+            <button class="subnav-button" type="button" role="tab" aria-selected="false" data-mode="vote" data-view="thumbnail">缩略图<span>封面图</span></button>
+          </div>
+          <div class="subnav-group" id="resultSubnav" data-subnav-mode="result" role="tablist" aria-label="MVP 结果海报修改项">
+            <button class="subnav-button active" type="button" role="tab" aria-selected="true" data-mode="result" data-view="slide">幻灯<span>横版海报</span></button>
+            <button class="subnav-button" type="button" role="tab" aria-selected="false" data-mode="result" data-view="thumbnail">缩略图<span>封面图</span></button>
+            <button class="subnav-button" type="button" role="tab" aria-selected="false" data-mode="result" data-view="ratio">投票比例<span>数据图表</span></button>
+            <button class="subnav-button" type="button" role="tab" aria-selected="false" data-mode="result" data-view="expert">专家意见<span>观点内容</span></button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="workspace">
+        <aside class="control-panel" id="controlPanel" aria-label="模板编辑栏">
+          <div class="panel-intro">
+            <div class="template-row">
+              <div class="template-thumb"><img id="templateThumb" src="assets/thumb-result-slide.jpg" alt="模板缩略图" /></div>
+              <div>
+                <p class="panel-kicker">当前模板</p>
+                <h2 id="templateTitle">MVP 结果海报 · 幻灯</h2>
+                <p class="muted-copy" id="templateMeta">1080 × 432 px · 版本 01</p>
+              </div>
+              <span class="ready-pill">已就绪</span>
+            </div>
+          </div>
+
+          <div class="vote-control-scroll" id="voteControls" hidden>
+            <section class="form-section vote-round-section">
+              <div class="section-heading">
+                <span class="section-index">01</span>
+                <div>
+                  <h3>轮次与标题</h3>
+                  <p>投票海报只修改标题中的中超轮次。</p>
+                </div>
+              </div>
+              <label class="field-label" for="voteRoundInput">中超轮次</label>
+              <div class="input-with-suffix">
+                <input id="voteRoundInput" type="text" value="第21轮" maxlength="12" autocomplete="off" />
+                <span>标题轮次</span>
+              </div>
+              <div class="field-meta"><span>例如“第21轮”</span><span id="voteRoundCount">4 / 12</span></div>
+            </section>
+            <section class="form-section vote-players-section">
+              <div class="section-heading">
+                <span class="section-index">02</span>
+                <div>
+                  <h3>候选球员</h3>
+                  <p>输入姓名后自动匹配球员头像、球队名称和队徽。</p>
+                </div>
+              </div>
+              <div class="vote-player-fields" id="votePlayerFields">
+                <label class="vote-player-field" for="votePlayer1"><span>候选人 1</span><input id="votePlayer1" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="votePlayer2"><span>候选人 2</span><input id="votePlayer2" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="votePlayer3"><span>候选人 3</span><input id="votePlayer3" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="votePlayer4"><span>候选人 4</span><input id="votePlayer4" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="votePlayer5"><span>候选人 5</span><input id="votePlayer5" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+              </div>
+              <datalist id="votePlayerSuggestions"></datalist>
+              <div class="vote-player-menu" id="votePlayerMenu" role="listbox" hidden></div>
+              <p class="vote-data-status" id="voteDataStatus" role="status">正在同步中超球员数据…</p>
+            </section>
+            <section class="form-section output-section">
+              <div class="section-heading compact-heading">
+                <span class="section-index">03</span>
+                <div>
+                  <h3>输出设置</h3>
+                  <p>导出时沿用模板原始比例。</p>
+                </div>
+              </div>
+              <div class="output-grid">
+                <div><span class="output-label">幻灯画布</span><strong>1080 × 432</strong></div>
+                <div><span class="output-label">缩略图画布</span><strong>360 × 270</strong></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="control-scroll" id="resultControls">
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">01</span>
+                <div>
+                  <h3>轮次与标题</h3>
+                  <p>只改黄色标题中的轮次，其他文案保持模板样式。</p>
+                </div>
+              </div>
+              <label class="field-label" for="roundInput">中超轮次（完整可编辑）</label>
+              <div class="input-with-suffix">
+                <input id="roundInput" type="text" value="第24轮" maxlength="12" autocomplete="off" />
+                <span>黄色标题</span>
+              </div>
+              <div class="field-meta"><span>“第”、数字和“轮”都可以直接修改</span><span id="roundCount">4 / 12</span></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">02</span>
+                <div>
+                  <h3>球员信息</h3>
+                  <p>姓名会自动居中，并在过长时缩小字号。</p>
+                </div>
+              </div>
+              <label class="field-label" for="playerInput">MVP 球员姓名</label>
+              <input id="playerInput" type="text" value="阿苏埃" maxlength="18" autocomplete="off" list="playerSuggestions" />
+              <datalist id="playerSuggestions"></datalist>
+              <p class="player-status" id="playerStatus" role="status"></p>
+              <div class="field-meta"><span>白色主标题</span><span id="playerCount">4 / 18</span></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">03</span>
+                <div>
+                  <h3>球队信息</h3>
+                  <p>底部队徽支持透明 PNG，名称会与队徽一起居中。</p>
+                </div>
+              </div>
+              <label class="field-label" for="teamInput">球队名称</label>
+              <div class="team-input-wrap">
+                <input id="teamInput" type="text" value="浙江" maxlength="12" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="teamSuggestions" aria-expanded="false" />
+                <span class="team-loading" id="teamLoading" aria-hidden="true"></span>
+                <div class="team-suggestions" id="teamSuggestions" role="listbox" hidden></div>
+              </div>
+              <div class="field-meta"><span>底部白色文案</span><span id="teamCount">2 / 12</span></div>
+              <p class="team-status" id="teamStatus" role="status">正在加载中超球队…</p>
+
+              <label class="field-label">球队队徽</label>
+              <div class="team-crest-card">
+                <span class="crest-upload-preview"><img id="crestUploadPreview" src="assets/default-crest.png" alt="当前队徽" /></span>
+                <span class="upload-copy"><strong id="crestFileName">浙江队徽</strong><small id="crestSourceNote">选择中超球队后自动加载</small></span>
+                <span class="crest-source-badge">中超数据</span>
+              </div>
+              <div class="api-source-note"><span class="api-dot"></span><span id="apiSourceStatus">中超球队数据同步中</span></div>
+            </section>
+
+            <section class="form-section output-section">
+              <div class="section-heading compact-heading">
+                <span class="section-index">04</span>
+                <div>
+                  <h3>输出设置</h3>
+                  <p>导出时沿用模板原始比例。</p>
+                </div>
+              </div>
+              <div class="output-grid">
+                <div><span class="output-label">画布</span><strong>1080 × 432</strong></div>
+                <div><span class="output-label">格式</span><strong>JPG · 94%</strong></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="control-scroll special-control-scroll" id="ratioControls" hidden>
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">01</span>
+                <div>
+                  <h3>轮次与标题</h3>
+                  <p>只修改顶部标题中的中超轮次。</p>
+                </div>
+              </div>
+              <label class="field-label" for="ratioRoundInput">中超轮次</label>
+              <div class="input-with-suffix">
+                <input id="ratioRoundInput" type="text" value="第25轮" maxlength="12" autocomplete="off" />
+                <span>顶部标题</span>
+              </div>
+              <div class="field-meta"><span>例如“第25轮”</span><span id="ratioRoundCount">4 / 12</span></div>
+            </section>
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">02</span>
+                <div>
+                  <h3>候选球员</h3>
+                  <p>输入姓名后从中超数据中选择，自动填充头像、队徽和球队。</p>
+                </div>
+              </div>
+              <div class="vote-player-fields ratio-player-fields" id="ratioPlayerFields">
+                <label class="vote-player-field" for="ratioPlayer1"><span>候选人 1</span><input id="ratioPlayer1" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="ratioPlayer2"><span>候选人 2</span><input id="ratioPlayer2" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="ratioPlayer3"><span>候选人 3</span><input id="ratioPlayer3" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="ratioPlayer4"><span>候选人 4</span><input id="ratioPlayer4" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+                <label class="vote-player-field" for="ratioPlayer5"><span>候选人 5</span><input id="ratioPlayer5" type="text" maxlength="18" autocomplete="off" placeholder="输入球员姓名" /></label>
+              </div>
+              <div class="vote-player-menu" id="ratioPlayerMenu" role="listbox" hidden></div>
+              <p class="vote-data-status" id="ratioDataStatus" role="status">正在同步中超球员数据…</p>
+            </section>
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">03</span>
+                <div>
+                  <h3>投票比例</h3>
+                  <p>每位球员的四项数字均可留空或直接修改。</p>
+                </div>
+              </div>
+              <div class="ratio-input-grid" id="ratioInputGrid">
+                <div class="ratio-input-head"><span>球员</span><span>球迷</span><span>评审团</span><span>编辑部</span><span>总比例</span></div>
+                <div class="ratio-input-row"><strong>1</strong><input id="ratioFan1" type="text" inputmode="decimal" placeholder="" /><input id="ratioJudge1" type="text" inputmode="decimal" placeholder="" /><input id="ratioEditor1" type="text" inputmode="decimal" placeholder="" /><input id="ratioTotal1" type="text" inputmode="decimal" placeholder="" /></div>
+                <div class="ratio-input-row"><strong>2</strong><input id="ratioFan2" type="text" inputmode="decimal" placeholder="" /><input id="ratioJudge2" type="text" inputmode="decimal" placeholder="" /><input id="ratioEditor2" type="text" inputmode="decimal" placeholder="" /><input id="ratioTotal2" type="text" inputmode="decimal" placeholder="" /></div>
+                <div class="ratio-input-row"><strong>3</strong><input id="ratioFan3" type="text" inputmode="decimal" placeholder="" /><input id="ratioJudge3" type="text" inputmode="decimal" placeholder="" /><input id="ratioEditor3" type="text" inputmode="decimal" placeholder="" /><input id="ratioTotal3" type="text" inputmode="decimal" placeholder="" /></div>
+                <div class="ratio-input-row"><strong>4</strong><input id="ratioFan4" type="text" inputmode="decimal" placeholder="" /><input id="ratioJudge4" type="text" inputmode="decimal" placeholder="" /><input id="ratioEditor4" type="text" inputmode="decimal" placeholder="" /><input id="ratioTotal4" type="text" inputmode="decimal" placeholder="" /></div>
+                <div class="ratio-input-row"><strong>5</strong><input id="ratioFan5" type="text" inputmode="decimal" placeholder="" /><input id="ratioJudge5" type="text" inputmode="decimal" placeholder="" /><input id="ratioEditor5" type="text" inputmode="decimal" placeholder="" /><input id="ratioTotal5" type="text" inputmode="decimal" placeholder="" /></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="control-scroll special-control-scroll" id="expertControls" hidden>
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">01</span>
+                <div>
+                  <h3>前两条意见</h3>
+                  <p>头像、专家名称、头衔、投给球员和评语均可直接编辑。</p>
+                </div>
+              </div>
+              <div class="expert-editor-list">
+                <div class="expert-editor-card">
+                  <strong>第一条</strong>
+                  <label class="field-label" for="expertName1">专家名称</label><input id="expertName1" type="text" placeholder="输入专家名称" />
+                  <label class="field-label" for="expertTitle1">专家头衔</label><input id="expertTitle1" type="text" placeholder="输入专家头衔" />
+                  <label class="field-label" for="expertTarget1">投给球员</label><input id="expertTarget1" type="text" placeholder="输入球员姓名" />
+                  <label class="field-label" for="expertAvatar1">专家头像（可选）</label><input id="expertAvatar1" type="file" accept="image/*" />
+                  <label class="field-label" for="expertComment1">评语</label><textarea id="expertComment1" rows="3" placeholder="输入评语"></textarea>
+                </div>
+                <div class="expert-editor-card">
+                  <strong>第二条</strong>
+                  <label class="field-label" for="expertName2">专家名称</label><input id="expertName2" type="text" placeholder="输入专家名称" />
+                  <label class="field-label" for="expertTitle2">专家头衔</label><input id="expertTitle2" type="text" placeholder="输入专家头衔" />
+                  <label class="field-label" for="expertTarget2">投给球员</label><input id="expertTarget2" type="text" placeholder="输入球员姓名" />
+                  <label class="field-label" for="expertAvatar2">专家头像（可选）</label><input id="expertAvatar2" type="file" accept="image/*" />
+                  <label class="field-label" for="expertComment2">评语</label><textarea id="expertComment2" rows="3" placeholder="输入评语"></textarea>
+                </div>
+              </div>
+            </section>
+            <section class="form-section">
+              <div class="section-heading">
+                <span class="section-index">02</span>
+                <div>
+                  <h3>固定专家评语</h3>
+                  <p>以下身份不可修改，投给球员和评语可直接修改。</p>
+                </div>
+              </div>
+              <div class="expert-comment-list">
+                <div class="expert-fixed-editor">
+                  <strong>邓波 · 懂球帝记者</strong>
+                  <label class="field-label" for="expertTarget3">投给球员</label><input id="expertTarget3" type="text" placeholder="输入球员姓名" />
+                  <label class="field-label" for="expertComment3">评语</label><textarea id="expertComment3" rows="3" placeholder="输入邓波评语"></textarea>
+                </div>
+                <div class="expert-fixed-editor">
+                  <strong>徐溪男 · 懂球帝记者</strong>
+                  <label class="field-label" for="expertTarget4">投给球员</label><input id="expertTarget4" type="text" placeholder="输入球员姓名" />
+                  <label class="field-label" for="expertComment4">评语</label><textarea id="expertComment4" rows="3" placeholder="输入徐溪男评语"></textarea>
+                </div>
+                <div class="expert-fixed-editor">
+                  <strong>懂球帝编辑部 · 坐落在知春路的神秘组织</strong>
+                  <label class="field-label" for="expertTarget5">投给球员</label><input id="expertTarget5" type="text" placeholder="输入球员姓名" />
+                  <label class="field-label" for="expertComment5">评语</label><textarea id="expertComment5" rows="3" placeholder="输入编辑部评语"></textarea>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <footer class="panel-footer">
+            <div class="panel-footer-actions">
+              <button class="secondary-button" id="resetButton" type="button"><span aria-hidden="true">↺</span> 恢复默认</button>
+            </div>
+          </footer>
+        </aside>
+
+        <section class="preview-area" aria-label="海报预览">
+          <div class="editor-view" id="editorView">
+            <div class="preview-toolbar">
+              <div>
+              <p class="panel-kicker">实时预览</p>
+                <h2 id="previewHeading">MVP 结果海报 · 幻灯</h2>
+              </div>
+              <div class="preview-toolbar-right">
+                <span class="preview-scale" id="previewScale">100%</span>
+                <button class="icon-button light" id="fitButton" type="button" title="适配预览区" aria-label="适配预览区">⌗</button>
+              </div>
+            </div>
+
+            <div class="slide-preview-block" id="slidePreviewBlock">
+              <div class="preview-stage-wrap">
+                <div class="preview-stage" id="previewStage">
+                  <div class="artboard" id="artboard">
+                    <img class="template-background" src="assets/template-clean.jpg" alt="可编辑的中超 MVP 模板" />
+                    <img class="original-trophy" src="assets/original-trophy.png" alt="" aria-hidden="true" />
+                    <div class="poster-title" id="posterTitle">懂球帝中超第24轮MVP</div>
+                    <div class="poster-player" id="posterPlayer">阿苏埃</div>
+                    <div class="poster-team">
+                      <img id="posterCrest" src="assets/default-crest.png" alt="" />
+                      <span id="posterTeam">浙江</span>
+                    </div>
+                  </div>
+                  <div class="vote-artboard" id="voteArtboard" hidden>
+                    <img class="vote-template-background" id="voteTemplateBackground" alt="MVP 投票海报空白模板" />
+                    <div class="vote-slide-title" id="voteSlideTitle" hidden>
+                      <span>懂球帝中超第</span><span id="voteSlideRound">21</span><span>轮</span><span class="vote-title-mvp">MVP</span><span>评选</span>
+                    </div>
+                    <div class="vote-candidate vote-candidate-1" hidden><div class="vote-avatar"><img id="voteAvatar1" alt="候选人 1头像" /></div><img class="vote-crest" id="voteCrest1" alt="" /></div>
+                    <div class="vote-candidate vote-candidate-2" hidden><div class="vote-avatar"><img id="voteAvatar2" alt="候选人 2头像" /></div><img class="vote-crest" id="voteCrest2" alt="" /></div>
+                    <div class="vote-candidate vote-candidate-3" hidden><div class="vote-avatar"><img id="voteAvatar3" alt="候选人 3头像" /></div><img class="vote-crest" id="voteCrest3" alt="" /></div>
+                    <div class="vote-candidate vote-candidate-4" hidden><div class="vote-avatar"><img id="voteAvatar4" alt="候选人 4头像" /></div><img class="vote-crest" id="voteCrest4" alt="" /></div>
+                    <div class="vote-candidate vote-candidate-5" hidden><div class="vote-avatar"><img id="voteAvatar5" alt="候选人 5头像" /></div><img class="vote-crest" id="voteCrest5" alt="" /></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-notes">
+                <div class="note-item"><span class="note-dot green"></span><span>背景版式保持不变</span></div>
+                <div class="note-item"><span class="note-dot orange"></span><span>修改内容即时同步</span></div>
+                <span class="preview-dimensions">原始比例 2.5 : 1</span>
+              </div>
+            </div>
+
+            <section class="thumbnail-preview-area" id="thumbnailPreviewArea" aria-label="缩略图预览" hidden>
+              <div class="thumbnail-toolbar">
+                <div>
+                  <p class="panel-kicker">缩略图预览</p>
+                  <h2>固定尺寸 · 360 × 270 px</h2>
+                </div>
+              </div>
+              <div class="thumbnail-stage-wrap">
+                <div class="thumbnail-stage" id="thumbnailStage">
+                  <div class="thumbnail-artboard" id="thumbnailArtboard">
+                    <img id="thumbnailBackdrop" alt="可编辑的 MVP 缩略图模板" />
+                    <div class="thumbnail-round" id="thumbnailRound">懂球帝中超第24轮</div>
+                    <div class="thumbnail-player" id="thumbnailPlayer">阿苏埃</div>
+                  </div>
+                  <div class="vote-thumbnail-artboard" id="voteThumbnailArtboard" hidden>
+                    <img id="voteThumbnailBackground" alt="MVP 投票海报缩略图模板" />
+                    <div class="vote-thumbnail-title" id="voteThumbnailTitle" hidden>
+                      <div class="vote-thumbnail-title-line"><span>懂球帝中超第</span><span id="voteThumbnailRound">21</span><span>轮</span></div>
+                      <div class="vote-thumbnail-title-line vote-thumbnail-title-sub"><span class="vote-title-mvp">MVP</span><span>评选</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="thumbnail-notes"><span class="note-dot green"></span><span id="thumbnailNotesText">仅替换轮次和球员姓名，字号与版式保持原图不变</span></div>
+            </section>
+          </div>
+
+          <section class="special-preview ratio-preview" id="ratioPreviewArea" hidden aria-label="投票比例海报预览">
+            <div class="preview-toolbar special-preview-toolbar">
+              <div><p class="panel-kicker">实时预览</p><h2>投票比例 · 1000 × 1000 px</h2></div>
+              <span class="preview-scale" id="ratioPreviewScale">100%</span>
+            </div>
+            <div class="special-stage-wrap"><div class="ratio-stage" id="ratioStage">
+              <img class="ratio-background" id="ratioBackground" alt="投票比例模板" />
+              <span class="ratio-round-text" id="ratioRoundText">懂球帝2026中超第25轮MVP评选</span>
+              <span class="ratio-title-label" id="ratioTitleLabel">投票比例</span>
+              <div class="ratio-row ratio-row-1"><div class="ratio-avatar"><img id="ratioAvatar1" alt="候选人1头像" /></div><div class="ratio-player-copy"><strong id="ratioName1"></strong><span id="ratioTeam1"></span></div><div class="ratio-values"><span id="ratioFanText1"></span><span id="ratioJudgeText1"></span><span id="ratioEditorText1"></span><span id="ratioTotalText1"></span></div></div>
+              <div class="ratio-row ratio-row-2"><div class="ratio-avatar"><img id="ratioAvatar2" alt="候选人2头像" /></div><div class="ratio-player-copy"><strong id="ratioName2"></strong><span id="ratioTeam2"></span></div><div class="ratio-values"><span id="ratioFanText2"></span><span id="ratioJudgeText2"></span><span id="ratioEditorText2"></span><span id="ratioTotalText2"></span></div></div>
+              <div class="ratio-row ratio-row-3"><div class="ratio-avatar"><img id="ratioAvatar3" alt="候选人3头像" /></div><div class="ratio-player-copy"><strong id="ratioName3"></strong><span id="ratioTeam3"></span></div><div class="ratio-values"><span id="ratioFanText3"></span><span id="ratioJudgeText3"></span><span id="ratioEditorText3"></span><span id="ratioTotalText3"></span></div></div>
+              <div class="ratio-row ratio-row-4"><div class="ratio-avatar"><img id="ratioAvatar4" alt="候选人4头像" /></div><div class="ratio-player-copy"><strong id="ratioName4"></strong><span id="ratioTeam4"></span></div><div class="ratio-values"><span id="ratioFanText4"></span><span id="ratioJudgeText4"></span><span id="ratioEditorText4"></span><span id="ratioTotalText4"></span></div></div>
+              <div class="ratio-row ratio-row-5"><div class="ratio-avatar"><img id="ratioAvatar5" alt="候选人5头像" /></div><div class="ratio-player-copy"><strong id="ratioName5"></strong><span id="ratioTeam5"></span></div><div class="ratio-values"><span id="ratioFanText5"></span><span id="ratioJudgeText5"></span><span id="ratioEditorText5"></span><span id="ratioTotalText5"></span></div></div>
+              <div class="ratio-rule">规则：懂球帝球迷占70%，评审团成员共占20%，懂球帝编辑部占10%</div>
+            </div></div>
+          </section>
+
+          <section class="special-preview expert-preview" id="expertPreviewArea" hidden aria-label="专家意见海报预览">
+            <div class="preview-toolbar special-preview-toolbar">
+              <div><p class="panel-kicker">实时预览</p><h2>专家意见 · 1000 × 1837 px</h2></div>
+              <span class="preview-scale" id="expertPreviewScale">100%</span>
+            </div>
+            <div class="special-stage-wrap expert-stage-wrap"><div class="expert-stage" id="expertStage">
+              <img class="expert-background" id="expertBackground" alt="专家意见模板" />
+              <div class="expert-card expert-card-1"><div class="expert-avatar"><img id="expertAvatarPreview1" alt="第一条专家头像" /></div><div class="expert-meta"><strong id="expertNamePreview1"></strong><span id="expertTitlePreview1"></span></div><h3>投给 <span id="expertTargetPreview1"></span></h3><p id="expertCommentPreview1"></p></div>
+              <div class="expert-card expert-card-2"><div class="expert-avatar"><img id="expertAvatarPreview2" alt="第二条专家头像" /></div><div class="expert-meta"><strong id="expertNamePreview2"></strong><span id="expertTitlePreview2"></span></div><h3>投给 <span id="expertTargetPreview2"></span></h3><p id="expertCommentPreview2"></p></div>
+              <div class="expert-card expert-card-3 fixed-card"><div class="expert-avatar"><img data-src="assets/expert-dengbo-optimized.jpg" alt="邓波头像" /></div><div class="expert-meta"><strong>邓波</strong><span>懂球帝记者</span></div><h3>投给 <span id="expertTargetPreview3"></span></h3><p id="expertCommentPreview3"></p></div>
+              <div class="expert-card expert-card-4 fixed-card"><div class="expert-avatar"><img data-src="assets/expert-xuxinan.jpeg" alt="徐溪男头像" /></div><div class="expert-meta"><strong>徐溪男</strong><span>懂球帝记者</span></div><h3>投给 <span id="expertTargetPreview4"></span></h3><p id="expertCommentPreview4"></p></div>
+              <div class="expert-card expert-card-5 fixed-card purple-card"><div class="expert-avatar"><img data-src="assets/expert-editorial.jpg" alt="懂球帝编辑部头像" /></div><div class="expert-meta"><strong>懂球帝编辑部</strong><span>坐落在知春路的神秘组织</span></div><h3>投给 <span id="expertTargetPreview5"></span></h3><p id="expertCommentPreview5"></p></div>
+            </div></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=20261214-1"></script>
+  </body>
+</html>

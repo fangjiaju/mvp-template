@@ -1,0 +1,90 @@
+{
+  "competition": {
+    "label": "中超",
+    "competition_id": "50000043",
+    "season_id": "26322",
+    "season_title": "2026"
+  },
+  "teams": [
+    {
+      "team_id": "50076899",
+      "team_name": "成都蓉城",
+      "team_logo": "assets/csl-logos/50076899.png"
+    },
+    {
+      "team_id": "50000330",
+      "team_name": "北京国安",
+      "team_logo": "assets/csl-logos/50000330.png"
+    },
+    {
+      "team_id": "50093933",
+      "team_name": "青岛西海岸",
+      "team_logo": "assets/csl-logos/50093933.png"
+    },
+    {
+      "team_id": "50122423",
+      "team_name": "大连英博",
+      "team_logo": "assets/csl-logos/50122423.png"
+    },
+    {
+      "team_id": "50000335",
+      "team_name": "山东泰山",
+      "team_logo": "assets/csl-logos/50000335.png"
+    },
+    {
+      "team_id": "50117905",
+      "team_name": "云南玉昆",
+      "team_logo": "assets/csl-logos/50117905.png"
+    },
+    {
+      "team_id": "50007190",
+      "team_name": "上海海港",
+      "team_logo": "assets/csl-logos/50007190.png"
+    },
+    {
+      "team_id": "50122484",
+      "team_name": "重庆铜梁龙",
+      "team_logo": "assets/csl-logos/50122484.png"
+    },
+    {
+      "team_id": "50000334",
+      "team_name": "上海申花",
+      "team_logo": "assets/csl-logos/50000334.png"
+    },
+    {
+      "team_id": "50000341",
+      "team_name": "浙江",
+      "team_logo": "assets/csl-logos/50000341.png"
+    },
+    {
+      "team_id": "50053965",
+      "team_name": "深圳新鹏城",
+      "team_logo": "assets/csl-logos/50053965.png"
+    },
+    {
+      "team_id": "50000339",
+      "team_name": "河南",
+      "team_logo": "assets/csl-logos/50000339.png"
+    },
+    {
+      "team_id": "50016400",
+      "team_name": "辽宁铁人",
+      "team_logo": "assets/csl-logos/50016400.png"
+    },
+    {
+      "team_id": "50000332",
+      "team_name": "天津津门虎",
+      "team_logo": "assets/csl-logos/50000332.png"
+    },
+    {
+      "team_id": "50077677",
+      "team_name": "武汉三镇",
+      "team_logo": "assets/csl-logos/50077677.png"
+    },
+    {
+      "team_id": "50000328",
+      "team_name": "青岛海牛",
+      "team_logo": "assets/csl-logos/50000328.png"
+    }
+  ]
+}
